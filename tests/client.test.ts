@@ -11,6 +11,7 @@ import {
   DealStatus,
   OrinexClient,
   TESTNET,
+  createClient,
   type Config,
   type Deal,
   type PrimaryContractClient,
@@ -68,6 +69,14 @@ function makeClient(
     defaults,
   );
 }
+
+describe("createClient", () => {
+  it("rejects an unknown network name before any RPC call", async () => {
+    await expect(
+      createClient({ network: "futurenet" as "testnet" }),
+    ).rejects.toThrow(RangeError);
+  });
+});
 
 describe("OrinexClient reads", () => {
   it("gets the config and merges method options", async () => {

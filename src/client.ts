@@ -414,4 +414,16 @@ export class OrinexClient {
   }
 }
 
+/**
+ * Create a client for `options.network` (default testnet).
+ *
+ * Alias for {@link OrinexClient.from}. Loads the contract spec from the
+ * network, so it must be awaited.
+ */
+export async function createClient(
+  options: OrinexClientOptions = {},
+): Promise<OrinexClient> {
+  return OrinexClient.from(options);
+}
+
 export { parseContractError };
