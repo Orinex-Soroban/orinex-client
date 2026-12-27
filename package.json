@@ -1,6 +1,6 @@
 {
   "name": "@orinex-soroban/client",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Strictly typed TypeScript client for the Orinex Soroban escrow contract.",
   "license": "MIT",
   "repository": {
