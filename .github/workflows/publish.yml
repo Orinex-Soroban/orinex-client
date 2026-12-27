@@ -64,4 +64,4 @@ jobs:
       # makes npm skip OIDC authentication.
       - name: Publish to npm
         if: github.event_name == 'push' || inputs.dry_run == false
-        run: npm publish --provenance --access public --loglevel=verbose
+        run: npm publish --provenance --access public
