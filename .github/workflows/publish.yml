@@ -28,7 +28,6 @@ jobs:
         uses: actions/setup-node@v6
         with:
           node-version: 24
-          registry-url: "https://registry.npmjs.org"
           package-manager-cache: false
 
       - name: Install dependencies
@@ -60,15 +59,9 @@ jobs:
 
       # Automatic: push of a v* tag.
       # Manual: workflow_dispatch with dry_run=false.
-      # Without an NPM_TOKEN secret, npm uses OIDC trusted publishing.
-      # With an NPM_TOKEN secret, npm uses that token with provenance.
+      # npm uses OIDC trusted publishing. Do not set registry-url or
+      # NODE_AUTH_TOKEN in setup-node: it sets a placeholder token that
+      # makes npm skip OIDC authentication.
       - name: Publish to npm
         if: github.event_name == 'push' || inputs.dry_run == false
-        env:
-          NPM_TOKEN: ${{ secrets.NPM_TOKEN }}
-        shell: bash
-        run: |
-          if [ -n "${NPM_TOKEN}" ]; then
-            export NODE_AUTH_TOKEN="${NPM_TOKEN}"
-          fi
-          npm publish --provenance --access public
+        run: npm publish --provenance --access public
