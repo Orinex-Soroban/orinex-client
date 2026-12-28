@@ -197,6 +197,19 @@ When `orinex-core` tags a contract release:
 See [`src/bindings/README.md`](src/bindings/README.md) for the bindings
 checklist.
 
+## Examples
+
+Runnable Soroban RPC testnet examples live in [`examples/`](examples/):
+
+- [`examples/read-testnet.ts`](examples/read-testnet.ts) — reads contract config, deal count, and an optional deal (`ORINEX_DEAL_ID`, default `0`) from `NETWORKS.testnet`.
+  ```bash
+  npm run build && npm run example:read
+  ```
+- [`examples/write-testnet.ts`](examples/write-testnet.ts) — creates and funds a deal on `NETWORKS.testnet`. Requires explicit opt-in (`ORINEX_ALLOW_TESTNET_WRITE=1`) and `ORINEX_SECRET_KEY` (plus optional `ORINEX_PAYEE`, `ORINEX_ARBITER`, `ORINEX_AMOUNT`, `ORINEX_TTL_SECONDS`).
+  ```bash
+  ORINEX_ALLOW_TESTNET_WRITE=1 ORINEX_SECRET_KEY=S... npm run example:write
+  ```
+
 ## Contributing
 
 Read [`CONTRIBUTING.md`](CONTRIBUTING.md) for the strict TypeScript rules,

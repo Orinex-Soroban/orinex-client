@@ -34,9 +34,11 @@
   "sideEffects": false,
   "scripts": {
     "build": "tsc -p tsconfig.json",
-    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "typecheck": "tsc -p tsconfig.json --noEmit && tsc -p tsconfig.examples.json --noEmit",
     "test": "vitest run",
-    "test:watch": "vitest"
+    "test:watch": "vitest",
+    "example:read": "node --experimental-strip-types examples/read-testnet.ts",
+    "example:write": "node --experimental-strip-types examples/write-testnet.ts"
   },
   "dependencies": {
     "@stellar/stellar-sdk": "17.5.0"
